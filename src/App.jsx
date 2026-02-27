@@ -1,17 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import { Header } from './assets/Header'
-import './App.css'
-
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import Body from "./components/Body"
+import { Browse } from "./components/Browse"
 function App() {
-  const [count, setCount] = useState(0)
+  const appRouter = createBrowserRouter([
+    {
+      path:"/",
+      element:<Body />
+    },
+    {
+      path:"/browse",
+      element:<Browse />
+    }
+  ])
 
   return (
-    <>
-      <Header />
-    </>
+    <div>
+      <RouterProvider router={appRouter} />
+    </div>
   )
+  
 }
 
 export default App
